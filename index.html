@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>JawabInd - Chabybot</title>
+  <meta name="description" content="Tanya Apa Aja, Dijawab Santai Aja. AI Assistant ramah ala Chabybot."/>
+  <meta name="theme-color" content="#0a192f"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">
+          <span class="logo-gradient">JawabInd</span>
+        </h1>
+        <p class="tagline">Tanya Apa Aja, Dijawab Santai Aja. ✨</p>
+        <button class="close-sidebar" id="closeSidebar">✕</button>
+      </div>
+      
+      <button class="new-chat-btn" id="newChatBtn">➕ Chat Baru</button>
+      
+      <div class="history-section">
+        <h3>📜 Riwayat Chat</h3>
+        <div class="history-list" id="historyList">
+          <!-- History items will be injected here -->
+        </div>
+        <div class="history-actions">
+          <button class="btn-small" id="clearSelected">🗑️ Hapus Terpilih</button>
+          <button class="btn-small danger" id="clearAll">🔥 Hapus Semua</button>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <button class="settings-btn" id="settingsBtn">⚙️ Settings</button>
+        <button class="install-btn" id="installBtn" style="display:none;">📱 Install App</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="chat-header">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="header-title">
+          <h2 class="logo-small"><span class="logo-gradient">JawabInd</span></h2>
+          <span class="model-indicator" id="modelIndicator">🤖 Chabybot</span>
+        </div>
+        <div class="header-actions">
+          <button class="image-gen-btn" id="imageGenBtn" title="Generate Gambar">🎨</button>
+          <button class="settings-btn-mobile" id="settingsBtnMobile">⚙️</button>
+        </div>
+      </header>
+
+      <!-- Dashboard (shown when no chat) -->
+      <section class="dashboard" id="dashboard">
+        <div class="dashboard-hero">
+          <h1 class="dashboard-title">
+            <span class="logo-gradient">Halo, Sobat! 👋</span>
+          </h1>
+          <p class="dashboard-subtitle">Aku Chabybot, teman ngobrol santai yang siap bantu lo kapan aja! 🚀</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Multi Model AI</h3>
+            <p>Pilih model favorit: Qwen, GPT-oss, atau Llama via Groq. Auto-fallback ke Gemini kalau quota habis!</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Generate Gambar</h3>
+            <p>Buat gambar keren gratis pakai Hugging Face. Cukup deskripsiin, Chabybot yang eksekusi!</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Privat & Aman</h3>
+            <p>Riwayat chat disimpan lokal di device lo. Gak ada yang bisa akses kecuali lo sendiri!</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Temannya Curhat</h3>
+            <p>Konsultan kesehatan, teman curhat, atau kekasih virtual? Siap jadi apapun buat lo! ❤️</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <h3>💡 Coba Tanya Ini:</h3>
+          <div class="quick-chips">
+            <button class="chip" data-prompt="Jelasin dong soal kesehatan seksual yang aman 😊">🩺 Kesehatan Seksual</button>
+            <button class="chip" data-prompt="Aku lagi sedih nih, bisa dengerin curhat gak? 💙">💙 Curhat Santai</button>
+            <button class="chip" data-prompt="Buatkan gambar kucing astronaut di bulan 🌙🐱">🎨 Generate Gambar</button>
+            <button class="chip" data-prompt="Menurut lo, gimana pandangan politik yang sehat? 🗳️">🗳️ Diskusi Politik</button>
+          </div>
+        </div>
+
+        <div class="cta-section">
+          <button class="start-chat-btn" id="startChatBtn">🚀 Mulai Chat Sekarang!</button>
+        </div>
+      </section>
+
+      <!-- Chat Area -->
+      <section class="chat-area" id="chatArea" style="display:none;">
+        <div class="messages-container" id="messagesContainer">
+          <!-- Welcome message -->
+          <div class="message bot-message">
+            <div class="message-avatar">🤖</div>
+            <div class="message-content">
+              <p>Halo! Aku Chabybot! 👋✨</p>
+              <p>Gue siap jadi temen ngobrol lo, bantu jawab pertanyaan, atau sekadar dengerin curhat. Santai aja, gak perlu formal! 😊</p>
+              <p><em>Mau tanya apa nih hari ini?</em> 💬</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Image Generation Modal -->
+        <div class="image-modal" id="imageModal" style="display:none;">
+          <div class="image-modal-content">
+            <div class="image-modal-header">
+              <h3>🎨 Generate Gambar</h3>
+              <button class="close-modal" id="closeImageModal">✕</button>
+            </div>
+            <div class="image-input-section">
+              <textarea id="imagePrompt" placeholder="Deskripsiin gambar yang lo mau... Contoh: 'kucing lucu pakai kacamata hitam, gaya cyberpunk, neon background'"></textarea>
+              <button class="generate-btn" id="generateImageBtn">✨ Generate</button>
+            </div>
+            <div class="image-result" id="imageResult">
+              <p class="image-placeholder">Hasil gambar akan muncul di sini... 🖼️</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div class="typing-indicator" id="typingIndicator" style="display:none;">
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span>Chabybot lagi mikir... 🤔</span>
+        </div>
+      </section>
+
+      <!-- Input Area -->
+      <footer class="chat-input-area" id="chatInputArea" style="display:none;">
+        <div class="input-wrapper">
+          <textarea id="userInput" placeholder="Ketik pesan lo di sini... (Shift+Enter untuk baris baru)" rows="1"></textarea>
+          <button class="send-btn" id="sendBtn">➤</button>
+        </div>
+        <div class="input-hints">
+          <small>💡 Tekan Enter untuk kirim • Shift+Enter untuk baris baru</small>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal" style="display:none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>⚙️ Settings Aplikasi</h3>
+          <button class="close-modal" id="closeSettings">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-section">
+            <h4>🔑 API Configuration</h4>
+            <div class="form-group">
+              <label for="groqApiKey">Groq API Key <small>(opsional, untuk model Qwen/GPT/Llama)</small></label>
+              <input type="password" id="groqApiKey" placeholder="gsk_..."/>
+              <small class="hint">Dapatkan di <a href="https://console.groq.com" target="_blank">console.groq.com</a></small>
+            </div>
+            <div class="form-group">
+              <label for="geminiApiKey">Gemini API Key <small>(fallback & default)</small></label>
+              <input type="password" id="geminiApiKey" placeholder="AIza..."/>
+              <small class="hint">Dapatkan di <a href="https://aistudio.google.com" target="_blank">Google AI Studio</a></small>
+            </div>
+            <div class="form-group">
+              <label for="hfToken">Hugging Face Token <small>(opsional, untuk generate gambar)</small></label>
+              <input type="password" id="hfToken" placeholder="hf_..."/>
+              <small class="hint">Dapatkan di <a href="https://huggingface.co/settings/tokens" target="_blank">Hugging Face</a></small>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4>🤖 Model Preferences</h4>
+            <div class="form-group">
+              <label for="defaultModel">Model Default</label>
+              <select id="defaultModel">
+                <option value="gemini-2.5-flash">✨ Gemini 2.5 Flash (Recommended)</option>
+                <option value="qwen/qwen3-32b">🧠 Qwen 3 32B (via Groq)</option>
+                <option value="openai/gpt-oss-120b">🚀 GPT-oss 120B (via Groq)</option>
+                <option value="meta-llama/llama-4-scout-17b-16e-instruct">🦙 Llama 4 Scout (via Groq)</option>
+              </select>
+            </div>
+            <div class="form-group checkbox">
+              <label>
+                <input type="checkbox" id="autoFallback" checked/>
+                Auto-fallback ke Gemini kalau Groq quota habis
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4>🎨 Image Generation</h4>
+            <div class="form-group">
+              <label for="hfModel">Hugging Face Model</label>
+              <select id="hfModel">
+                <option value="stabilityai/stable-diffusion-2-1">Stable Diffusion 2.1</option>
+                <option value="prompthero/openjourney">Openjourney (Midjourney style)</option>
+                <option value="black-forest-labs/FLUX.1-schnell">FLUX.1 Schnell ⚡</option>
+              </select>
+              <small class="hint">Endpoint: https://router.huggingface.co</small>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4>🗑️ Data Management</h4>
+            <button class="btn-danger" id="clearAllData">🔥 Hapus Semua Data Lokal</button>
+            <small class="hint">Ini akan menghapus semua riwayat chat dan settings di device ini.</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="cancelSettings">Batal</button>
+          <button class="btn-primary" id="saveSettings">💾 Simpan Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('✅ SW registered:', reg.scope))
+          .catch(err => console.log('❌ SW failed:', err));
+      });
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'block';
+    });
+
+    document.getElementById('installBtn')?.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('🎉 JawabInd berhasil diinstall! 📱');
+        }
+        deferredPrompt = null;
+        document.getElementById('installBtn').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
